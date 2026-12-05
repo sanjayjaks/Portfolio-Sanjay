@@ -1,0 +1,155 @@
+/* =========================================================
+   TOKENS + BASE — Sanjay Jakkani, Portfolio Vol. 03
+   ========================================================= */
+
+:root{
+  /* Brand palette — black + ivory carry ~90%, orange for action/emphasis,
+     blue + lime only inside technical demos. */
+  --ink:#f2efe8;
+  --char:#070707;
+  --paper:#ece9e2;
+  --acc:#ff4b1f;
+  --acc-ink:#140600;
+  --cool:#7d8cff;
+  --lime:#d4ff3a;
+  --ok:#00e07a;
+
+  --sans:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif:"Instrument Serif", "Times New Roman", serif;
+  --mono:"JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+
+  /* Type scale */
+  --text-xs:.75rem;     /* 12 — metadata */
+  --text-sm:.875rem;    /* 14 */
+  --text-base:1rem;     /* 16 */
+  --text-lg:1.125rem;   /* 18 — body */
+  --text-meta:clamp(11.5px, .82vw, 13px);
+  --heading-card:clamp(22px, 2vw, 32px);
+  --heading-project:clamp(22px, 2.2vw, 36px);
+  --heading-section:clamp(38px, 7vw, 112px);
+
+  /* Spacing */
+  --space-xs:8px;
+  --space-sm:12px;
+  --space-md:24px;
+  --space-lg:48px;
+  --space-xl:96px;
+  --section:clamp(96px, 14vh, 180px);
+  --pad:clamp(18px, 3.2vw, 48px);
+  --max:1520px;
+
+  /* Motion — durations from the blueprint's motion hierarchy */
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --ease-io:cubic-bezier(.77,0,.18,1);
+  --t-btn:.2s;
+  --t-card:.3s;
+  --t-modal:.35s;
+  --t-reveal:.55s;
+  --t-cine:.9s;
+
+  --r:18px;
+}
+
+/* Themes — body colour shifts as sections pass. Muted text meets WCAG AA on each. */
+body{ --bg:var(--char); --fg:var(--ink); --mute:rgba(242,239,232,.72); --line:rgba(242,239,232,.14); --card:rgba(255,255,255,.035); }
+body[data-theme="light"]{ --bg:var(--paper); --fg:#0d0d0c; --mute:rgba(13,13,12,.7); --line:rgba(13,13,12,.16); --card:rgba(0,0,0,.04); }
+body[data-theme="accent"]{ --bg:var(--acc); --fg:var(--acc-ink); --mute:rgba(20,6,0,.78); --line:rgba(20,6,0,.24); --card:rgba(0,0,0,.06); }
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:auto}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font:400 var(--text-lg)/1.55 var(--sans); font-variation-settings:"wdth" 100;
+  transition:background-color var(--t-cine) var(--ease), color var(--t-cine) var(--ease);
+  overflow-x:hidden; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+img,video,canvas,svg{display:block; max-width:100%}
+a{color:inherit; text-decoration:none}
+button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer}
+input,select,textarea{font:inherit; color:inherit}
+em{font-family:var(--serif); font-style:italic; font-weight:400; letter-spacing:-.01em}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.mono{font-family:var(--mono); font-size:var(--text-meta); letter-spacing:.04em; text-transform:uppercase; line-height:1.45}
+.sr{position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+::selection{background:var(--acc); color:#000}
+.skip{position:fixed; left:12px; top:-80px; z-index:999; background:var(--acc); color:#000; padding:12px 16px; border-radius:8px; font-weight:600}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--acc); outline-offset:3px; border-radius:4px}
+body[data-theme="accent"] :focus-visible{outline-color:var(--acc-ink)}
+#main{position:relative; top:-1px; outline:0}
+
+/* Custom cursor: pointer devices only, native cursor kept for text fields */
+@media (hover:hover) and (pointer:fine){
+  html.has-cursor body, html.has-cursor a, html.has-cursor button, html.has-cursor canvas, html.has-cursor label{cursor:none}
+  html.has-cursor input[type=text], html.has-cursor input[type=email], html.has-cursor textarea, html.has-cursor select{cursor:text}
+  html.has-cursor select{cursor:pointer}
+}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-flex; align-items:center; gap:12px; min-height:52px; padding:0 26px; border-radius:99px;
+  font:500 15px/1 var(--sans); letter-spacing:.005em; white-space:nowrap;
+  transition:background-color var(--t-btn), color var(--t-btn), border-color var(--t-btn), transform var(--t-btn) var(--ease);
+}
+.btn-primary{background:var(--acc); color:#0b0300}
+.btn-primary:hover{background:#ff6a43}
+.btn-ico{display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:#0b0300; color:var(--acc); font-size:9px; padding-left:2px}
+.btn-ghost{border:1px solid rgba(255,255,255,.4); color:#fff}
+.btn-ghost:hover{border-color:#fff; background:rgba(255,255,255,.08)}
+.btn-dark{background:var(--fg); color:var(--bg)}
+.btn-dark:hover{background:var(--acc); color:#000}
+.round{width:46px; height:46px; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; font-size:17px; transition:background-color var(--t-btn), color var(--t-btn), border-color var(--t-btn)}
+.round:hover:not(:disabled){background:var(--fg); color:var(--bg); border-color:var(--fg)}
+.round:disabled{opacity:.35; cursor:default}
+.inline{border-bottom:1px solid currentColor; padding-bottom:1px; transition:color var(--t-btn)}
+.inline:hover{color:var(--acc)}
+.live{display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 0 rgba(0,224,122,.6); animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,224,122,.5)}70%{box-shadow:0 0 0 8px rgba(0,224,122,0)}100%{box-shadow:0 0 0 0 rgba(0,224,122,0)}}
+
+/* ============ LOADER ============ */
+.loader{display:none}
+.js .loader{
+  position:fixed; inset:0; z-index:200; background:#050505; color:var(--ink);
+  display:grid; grid-template-rows:auto 1fr auto; padding:var(--pad); gap:24px;
+  transition:clip-path .7s var(--ease-io); clip-path:inset(0 0 0 0);
+}
+.js .loader.done{clip-path:inset(0 0 100% 0); pointer-events:none}
+.failsafe .loader{display:none !important}
+.loader-row{display:flex; justify-content:space-between; color:rgba(242,239,232,.7)}
+.loader-word{align-self:end; margin:0; font-size:clamp(48px, 10vw, 170px); line-height:.9; font-weight:700; letter-spacing:-.045em; font-variation-settings:"wdth" 70}
+.loader-word em{font-weight:400; color:var(--acc)}
+.loader-bar{height:1px; background:rgba(255,255,255,.15)}
+.loader-bar span{display:block; height:100%; width:100%; background:var(--acc); transform-origin:0 50%; transform:scaleX(0)}
+
+/* ============ CURSOR ============ */
+.cursor{position:fixed; left:0; top:0; z-index:300; pointer-events:none; mix-blend-mode:difference; display:none}
+html.has-cursor .cursor{display:block}
+.cursor-dot{position:fixed; width:6px; height:6px; margin:-3px 0 0 -3px; border-radius:50%; background:#fff}
+.cursor-ring{
+  position:fixed; width:36px; height:36px; margin:-18px 0 0 -18px; border-radius:50%;
+  border:1px solid rgba(255,255,255,.7); display:grid; place-items:center;
+  transition:width .3s var(--ease), height .3s var(--ease), margin .3s var(--ease), background-color .3s, border-color .3s;
+}
+.cursor-label{font:500 10px/1 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:#000; opacity:0; transition:opacity .2s}
+.cursor.big .cursor-ring{width:88px; height:88px; margin:-44px 0 0 -44px; background:#fff; border-color:#fff}
+.cursor.big .cursor-label{opacity:1}
+.cursor.link .cursor-ring{width:54px; height:54px; margin:-27px 0 0 -27px}
+.cursor.text .cursor-ring, .cursor.text .cursor-dot{opacity:0}
+
+/* ============ GRAIN + PROGRESS ============ */
+/* Static grain: a texture, not an animation. */
+.grain{
+  position:fixed; inset:0; z-index:150; pointer-events:none; opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.progress{position:fixed; left:0; right:0; top:0; height:2px; z-index:120; pointer-events:none}
+.progress span{display:block; height:100%; width:100%; background:var(--acc); transform-origin:0 50%; transform:scaleX(0)}
+
+/* ============ REVEAL (progressive enhancement) ============ */
+.js .rv{opacity:0; transform:translateY(28px); transition:opacity var(--t-reveal) var(--ease), transform .6s var(--ease)}
+.js .rv.in, .failsafe .rv{opacity:1; transform:none}
+.w{display:inline-block; overflow:hidden; vertical-align:top; padding-bottom:.1em; margin-bottom:-.1em}
+.w > span{display:inline-block; transition:transform .8s var(--ease); transition-delay:calc(var(--i) * 40ms)}
+.js .split-ready .w > span{transform:translateY(105%)}
+.js .split-ready.in .w > span, .failsafe .w > span{transform:none}
