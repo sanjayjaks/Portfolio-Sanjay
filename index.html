@@ -3,218 +3,348 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sanjay Jakkani — AI Video Editor, AI Dubbing Artist &amp; Multimedia Designer</title>
-<meta name="description" content="Sanjay Jakkani: AI video editor, AI video creator, video editor, AI dubbing artist, creative and multimedia designer, and creative strategist. Based in Hyderabad, working with clients in India, the UAE and Africa.">
-<meta property="og:title" content="Sanjay Jakkani — AI Video & Multimedia Design">
-<meta property="og:description" content="AI-generated films, D2C ads, documentary edits, AI dubbing, graphic design, carousels and threads.">
-<meta name="theme-color" content="#E4E4E4">
+<title>Sanjay Jakkani — Creative Technologist · AI Video · Blender × AI</title>
+<meta name="description" content="Sanjay Jakkani is a creative technologist in Hyderabad: AI video, Blender × AI 3D, editing, AI dubbing, UI/UX and Slack workflow automation. Currently AI Video Creator at OneCrest Infra.">
+<meta property="og:title" content="Sanjay Jakkani — Films made with machines">
+<meta property="og:description" content="AI video, Blender × AI, editing, dubbing and the workflows that ship them.">
+<meta name="theme-color" content="#070707">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-theme="dark">
 <a class="skip" href="#work">Skip to work</a>
 
+<!-- ============ LOADER ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-top mono">
+    <span>SJ® / Portfolio</span>
+    <span id="ld-status">Initialising timeline</span>
+  </div>
+  <div class="loader-count"><span id="ld-num">000</span><i>%</i></div>
+  <div class="loader-bar"><span id="ld-bar"></span></div>
+  <div class="loader-bottom mono">
+    <span>Hyderabad, IN</span>
+    <span>17.38° N, 78.48° E</span>
+  </div>
+</div>
+
+<!-- ============ CURSOR / GRAIN / PROGRESS ============ -->
+<div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"><b class="cursor-label"></b></span></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<!-- ============ NAV ============ -->
 <header class="nav">
-  <a href="#top" class="logo"><span class="rec" aria-hidden="true"></span>Sanjay Jakkani</a>
-  <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
-  <nav id="menu" aria-label="Primary">
-    <a href="#work">Work</a>
-    <a href="#design">Design</a>
-    <a href="#carousels">Carousels</a>
-    <a href="#services">Services</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact" class="pill">Hire me</a>
+  <a href="#top" class="brand" data-magnetic>
+    <span class="brand-mark">SJ</span>
+    <span class="brand-name">Sanjay Jakkani</span>
+  </a>
+  <p class="nav-now mono"><i class="live"></i>Now at <b>OneCrest Infra</b></p>
+  <nav class="nav-links" id="menu" aria-label="Primary">
+    <a href="#work" data-scramble>Work</a>
+    <a href="#capabilities" data-scramble>Capabilities</a>
+    <a href="#pipeline" data-scramble>Pipeline</a>
+    <a href="#experience" data-scramble>Experience</a>
+    <a href="#contact" class="nav-cta" data-magnetic>Let's talk</a>
   </nav>
+  <span class="nav-clock mono" id="nav-clock">IST 00:00:00</span>
+  <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
 </header>
 
 <main id="top">
-  <!-- HERO -->
-  <section class="hero">
-    <p class="eyebrow mono">
-      <span>Portfolio <span id="yr2"></span></span>
-      <span>Hyderabad, India</span>
-      <span class="avail"><i aria-hidden="true"></i>Open to full-time &amp; freelance</span>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" data-bg="dark">
+    <canvas class="hero-gl" id="gl" aria-hidden="true"></canvas>
+    <div class="hud" aria-hidden="true">
+      <span class="hud-c tl"></span><span class="hud-c tr"></span><span class="hud-c bl"></span><span class="hud-c br"></span>
+      <p class="hud-row top mono"><span class="rec"><i></i>REC</span><span id="tc">00:00:00:00</span><span>4K · 24 FPS</span></p>
+      <p class="hud-row bot mono"><span>ISO 800</span><span>ƒ/1.4</span><span>WB 5600K</span><span id="hud-xy">X 000 · Y 000</span></p>
+      <span class="hud-cross"></span>
+    </div>
+
+    <div class="hero-inner">
+      <p class="hero-kicker mono"><span>Creative Technologist</span><span>Portfolio ’26 — Vol. 03</span></p>
+      <h1 class="hero-title" aria-label="Sanjay Jakkani">
+        <span class="ht-line ht-sans" id="ht-sans" aria-hidden="true">SANJAY</span>
+        <span class="ht-line ht-serif" aria-hidden="true"><em>Jakkani</em><span class="ht-dash"></span></span>
+      </h1>
+      <div class="hero-foot">
+        <p class="hero-lede">I direct machines and cut like an editor. <em>AI video, Blender&nbsp;×&nbsp;AI</em> and the workflows that ship them, from prompt to final export.</p>
+        <ul class="hero-roles mono" id="hero-roles"></ul>
+        <a href="#manifesto" class="scroll-cue mono" data-cursor="Scroll"><span>Scroll</span><i></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee"></div>
+  </div>
+
+  <!-- ============ MANIFESTO ============ -->
+  <section class="manifesto" id="manifesto" data-bg="dark">
+    <p class="eyebrow mono"><span>(01)</span><span>Manifesto</span></p>
+    <p class="manifesto-text" id="manifesto-text">
+      I'm a creative who speaks code. I prompt <em>Veo, Kling and Runway,</em> build worlds in <em>Blender with AI,</em> then cut, grade, dub and ship the result like it was shot on a set. Computer science taught me systems. Editing taught me timing. <em>Now I build both</em> — and automate everything in between.
     </p>
-    <h1 class="name">Sanjay Jakkani</h1>
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <p class="lede">AI video editor and multimedia designer. I take an idea from prompt to final cut: generated, edited, dubbed, designed and ready to post.</p>
-        <div class="cta">
-          <a class="btn" href="#work">Watch the work</a>
-          <a class="btn ghost" href="#contact">Start a project</a>
-        </div>
+  </section>
+
+  <!-- ============ SHOWREEL ============ -->
+  <section class="reel" id="reel" data-bg="dark">
+    <div class="reel-sticky">
+      <div class="reel-words" aria-hidden="true"><span class="rw-l">Show</span><span class="rw-r"><em>reel</em></span></div>
+      <button class="reel-frame" id="reel-frame" data-cursor="Play" aria-label="Play showreel with sound">
+        <video id="reel-video" muted loop playsinline preload="none"></video>
+        <span class="reel-meta mono"><span>Reel ’26</span><span>AI generated &amp; edited</span><span>▶ Play with sound</span></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ WORK (horizontal) ============ -->
+  <section class="work" id="work" data-bg="dark">
+    <div class="work-sticky">
+      <div class="work-head">
+        <p class="eyebrow mono"><span>(02)</span><span>Selected work</span></p>
+        <h2 class="h2" data-split>Films, ads &amp; <em>edits.</em></h2>
+        <p class="work-hint mono">Scroll → clips play as they pass · click for sound</p>
       </div>
-      <div class="credits">
-        <p class="label mono"><span>Credits</span><span>Click a role to see the proof</span></p>
-        <ol id="credits"></ol>
+      <div class="work-track" id="work-track"></div>
+      <div class="work-bar mono"><span id="work-count">01 / 09</span><span class="work-line"><i id="work-line"></i></span><span>Keep scrolling</span></div>
+    </div>
+  </section>
+
+  <!-- ============ CAPABILITIES (bento) ============ -->
+  <section class="caps" id="capabilities" data-bg="dark">
+    <div class="sec-head">
+      <p class="eyebrow mono"><span>(03)</span><span>Capabilities</span></p>
+      <h2 class="h2" data-split>One person. <em>Whole pipeline.</em></h2>
+      <p class="sec-sub">Strategist, generator, editor, 3D artist, dubber and the person who automates the hand-offs. Nothing gets lost between departments when the department is one person.</p>
+    </div>
+
+    <div class="bento">
+      <!-- AI VIDEO -->
+      <article class="tile t-ai" data-tilt>
+        <header><span class="mono">01 — AI video</span><span class="mono tag">Text · Image → Video</span></header>
+        <div class="ai-prompt mono" aria-hidden="true">
+          <span class="ai-caret">&gt;</span><span id="ai-typed"></span><i class="blink"></i>
+        </div>
+        <div class="ai-frames" aria-hidden="true" id="ai-frames"></div>
+        <footer>
+          <h3>Footage from a sentence.</h3>
+          <p>Consistent characters, AI B-roll and full product films generated shot by shot, then cut like live action.</p>
+          <p class="chips mono"><span>Veo 3</span><span>Kling</span><span>Runway</span><span>Higgsfield</span><span>Luma</span><span>Seedance</span></p>
+        </footer>
+      </article>
+
+      <!-- BLENDER x AI -->
+      <article class="tile t-blender" data-tilt>
+        <header><span class="mono">02 — Blender × AI</span><span class="mono tag" id="mesh-name">mesh: torus_knot</span></header>
+        <canvas class="mesh" id="mesh" aria-hidden="true" data-cursor="Drag"></canvas>
+        <footer>
+          <h3>3D worlds, <em>AI-extended.</em></h3>
+          <p>Block scenes and objects in Blender, texture and expand them with AI, render, then animate the frames with video models. Not just Blender — Blender plus AI.</p>
+          <p class="chips mono"><span>Blender</span><span>AI textures</span><span>Img → 3D</span><span>Render → Kling</span></p>
+        </footer>
+      </article>
+
+      <!-- SLACK -->
+      <article class="tile t-slack" data-tilt>
+        <header><span class="mono">03 — Slack workflows</span><span class="mono tag">Automation</span></header>
+        <div class="slack" aria-hidden="true">
+          <div class="slack-top mono"><span># render-queue</span><span class="slack-dot"></span></div>
+          <ol class="slack-feed" id="slack-feed"></ol>
+          <div class="slack-typing mono" id="slack-typing"><i></i><i></i><i></i> Workflow is typing</div>
+        </div>
+        <footer>
+          <h3>The hand-offs, <em>automated.</em></h3>
+          <p>I build and manage Slack workflows: brief intake forms, approval loops, render alerts and delivery hand-offs, so the team ships without chasing.</p>
+          <p class="chips mono"><span>Workflow Builder</span><span>Forms</span><span>Approvals</span><span>Webhooks</span></p>
+        </footer>
+      </article>
+
+      <!-- CLOCK -->
+      <article class="tile t-clock">
+        <div class="clock" aria-hidden="true">
+          <span class="hand h" id="hand-h"></span><span class="hand m" id="hand-m"></span><span class="hand s" id="hand-s"></span>
+          <span class="clock-lbl l mono">HYD</span><span class="clock-lbl r mono">IST</span>
+        </div>
+        <p class="mono clock-txt"><span id="clock-txt">--:--</span><span>Hyderabad, India</span></p>
+      </article>
+
+      <!-- EDIT -->
+      <article class="tile t-edit" data-tilt>
+        <header><span class="mono">04 — Edit &amp; post</span><span class="mono tag" id="edit-tc">00:00:00:00</span></header>
+        <div class="timeline" aria-hidden="true">
+          <div class="tl-track"><b class="mono">V2</b><span style="--x:8%;--w:18%" class="c-a"></span><span style="--x:52%;--w:22%" class="c-a"></span></div>
+          <div class="tl-track"><b class="mono">V1</b><span style="--x:0%;--w:30%" class="c-b"></span><span style="--x:31%;--w:26%" class="c-b"></span><span style="--x:58%;--w:40%" class="c-b"></span></div>
+          <div class="tl-track"><b class="mono">A1</b><span style="--x:0%;--w:97%" class="c-c wave"></span></div>
+          <div class="tl-track"><b class="mono">A2</b><span style="--x:12%;--w:34%" class="c-d"></span><span style="--x:64%;--w:30%" class="c-d"></span></div>
+          <span class="playhead" id="playhead"></span>
+        </div>
+        <footer>
+          <h3>Story, pace, grade, <em>sound.</em></h3>
+          <p>D2C ads, documentaries, reels and long-form YouTube, finished with color, sound design and subtitles.</p>
+          <p class="chips mono"><span>Premiere Pro</span><span>After Effects</span><span>DaVinci Resolve</span><span>Descript</span></p>
+        </footer>
+      </article>
+
+      <!-- DUB -->
+      <article class="tile t-dub" data-tilt>
+        <header><span class="mono">05 — AI dubbing</span><span class="mono tag">Lip-sync</span></header>
+        <p class="dub-word" id="dub-word" aria-hidden="true">Hello</p>
+        <canvas class="wave-c" id="wave" aria-hidden="true"></canvas>
+        <footer>
+          <h3>Any voice, <em>any language.</em></h3>
+          <p class="chips mono"><span>ElevenLabs</span><span>HeyGen</span><span>Voice cloning</span></p>
+        </footer>
+      </article>
+
+      <!-- UI UX -->
+      <article class="tile t-ui" data-tilt>
+        <header><span class="mono">06 — UI / UX</span><span class="mono tag">Figma · Framer</span></header>
+        <div class="wire" aria-hidden="true">
+          <span class="w1"></span><span class="w2"></span><span class="w3"></span><span class="w4"></span><span class="w5"></span><span class="w6"></span>
+        </div>
+        <footer>
+          <h3>Screens &amp; <em>flows.</em></h3>
+          <p class="chips mono"><span>Figma AI</span><span>Framer</span><span>Lovable</span><span>Bolt.new</span></p>
+        </footer>
+      </article>
+
+      <!-- STATS -->
+      <article class="tile t-stats">
+        <div class="stat"><b data-count="2" data-suffix="+">0</b><span class="mono">Years editing professionally</span></div>
+        <div class="stat"><b data-count="4">0</b><span class="mono">Regions — India, UAE, Canada, Africa</span></div>
+        <div class="stat"><b data-count="30" data-suffix="+">0</b><span class="mono">Tools in the stack</span></div>
+      </article>
+
+      <!-- DESIGN -->
+      <article class="tile t-design" data-tilt>
+        <header><span class="mono">07 — Design &amp; strategy</span><span class="mono tag">Brand</span></header>
+        <p class="design-big" aria-hidden="true">Aa<em>Aa</em></p>
+        <footer>
+          <h3>Key visuals, carousels, <em>hooks.</em></h3>
+          <p class="chips mono"><span>Midjourney</span><span>Firefly</span><span>Ideogram</span><span>Scripts</span></p>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ PIPELINE (node graph) ============ -->
+  <section class="pipeline" id="pipeline" data-bg="dark">
+    <div class="sec-head">
+      <p class="eyebrow mono"><span>(04)</span><span>Pipeline</span></p>
+      <h2 class="h2" data-split>How a project <em>moves.</em></h2>
+      <p class="sec-sub">Built like a Blender node tree. Drag the nodes around — the wires follow. Hit run to push a brief through the whole thing.</p>
+    </div>
+    <div class="graph" id="graph" data-cursor="Drag">
+      <svg class="graph-wires" id="wires" aria-hidden="true"></svg>
+      <div class="graph-grid" aria-hidden="true"></div>
+      <div class="graph-ui mono">
+        <span>Node editor · <b id="graph-status">Idle</b></span>
+        <button type="button" class="run" id="run" data-magnetic>▶ Run pipeline</button>
       </div>
     </div>
   </section>
 
-  <!-- 01 WORK -->
-  <section class="section dark" id="work">
-    <div class="inner">
-      <div class="head">
-        <p class="idx mono">01 — Video</p>
-        <div>
-          <h2>Films, ads and edits.</h2>
-          <p>Clips play as you scroll. Click any one to watch it full screen with sound.</p>
-        </div>
-        <div class="filters" role="group" aria-label="Filter videos">
-          <button aria-pressed="true" data-f="all">All</button>
-          <button aria-pressed="false" data-f="ai">AI &amp; Motion</button>
-          <button aria-pressed="false" data-f="d2c">D2C ads</button>
-          <button aria-pressed="false" data-f="long">Long form</button>
-          <button aria-pressed="false" data-f="biz">Freelance</button>
-        </div>
-      </div>
-      <div class="work" id="grid"></div>
+  <!-- ============ TERMINAL ============ -->
+  <section class="term-sec" id="stack" data-bg="dark">
+    <div class="sec-head">
+      <p class="eyebrow mono"><span>(05)</span><span>Toolkit</span></p>
+      <h2 class="h2" data-split>Creative who <em>knows IT.</em></h2>
+      <p class="sec-sub">B.Tech in Computer Science. The toolkit lives in a terminal — type <code>help</code> and look around.</p>
     </div>
-  </section>
-
-  <!-- 02 DESIGN -->
-  <section class="section" id="design">
-    <div class="inner">
-      <div class="head">
-        <p class="idx mono">02 — Graphic design</p>
-        <div>
-          <h2>Key visuals and social creatives.</h2>
-          <p>Campaign artwork made to stay on brand. Click any piece to see it full size.</p>
-        </div>
-      </div>
-      <div class="designs" id="designs"></div>
-    </div>
-  </section>
-
-  <!-- 03 CAROUSELS -->
-  <section class="section" id="carousels">
-    <div class="inner">
-      <div class="head">
-        <p class="idx mono">03 — Carousels &amp; threads</p>
-        <div>
-          <h2>Posts built to be swiped.</h2>
-          <p>Instagram carousels and thread-style posts: written, structured and designed slide by slide.</p>
-        </div>
-      </div>
-      <div id="sets"></div>
-    </div>
-  </section>
-
-  <!-- 04 SERVICES -->
-  <section class="section" id="services">
-    <div class="inner">
-      <div class="head">
-        <p class="idx mono">04 — Services</p>
-        <div>
-          <h2>What you can hire me for.</h2>
-          <p>One person from idea to export, so nothing gets lost between the strategist, the editor and the designer.</p>
-        </div>
-      </div>
-      <div class="services" id="svc"></div>
-    </div>
-  </section>
-
-  <!-- 05 PROCESS -->
-  <section class="section" id="process">
-    <div class="inner">
-      <div class="head">
-        <p class="idx mono">05 — Process</p>
-        <div>
-          <h2>From brief to final file.</h2>
-          <p>Strategy first, then production. Every project runs through the same six steps.</p>
-        </div>
-      </div>
-      <ol class="process" id="steps"></ol>
-    </div>
-  </section>
-
-  <!-- 06 EXPERIENCE -->
-  <section class="section" id="experience">
-    <div class="inner">
-      <div class="head">
-        <p class="idx mono">06 — Experience</p>
-        <div><h2>Where I've worked.</h2></div>
-      </div>
-      <ol class="xp" id="xp"></ol>
-    </div>
-  </section>
-
-  <!-- 07 ABOUT -->
-  <section class="section" id="about">
-    <div class="inner">
-      <div class="head">
-        <p class="idx mono">07 — About</p>
-      </div>
-      <div class="about">
-        <div class="about-copy">
-          <p>I started as an editor, cutting event reels and YouTube videos, and learned what keeps people watching: the hook, the pacing, the sound.</p>
-          <p>Now I use AI to generate footage and voices, then edit, dub and design around them with the same care. I studied computer science, so I also build the sites my work lives on.</p>
-        </div>
-        <dl class="facts">
-          <div><dt class="mono">Editing professionally</dt><dd>2+ years</dd></div>
-          <div><dt class="mono">Clients in</dt><dd>India, the UAE and Africa</dd></div>
-          <div><dt class="mono">Education</dt><dd>B.Tech, Computer Science — MLR Institute of Technology</dd></div>
-        </dl>
+    <div class="term" id="term" data-native-scroll>
+      <div class="term-bar mono"><i></i><i></i><i></i><span>sanjay@studio: ~ — zsh — 96×28</span></div>
+      <div class="term-body mono" id="term-body">
+        <div id="term-out"></div>
+        <label class="term-line"><span class="pr">sanjay@studio:~$</span><input id="term-in" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command"></label>
       </div>
     </div>
   </section>
 
-  <!-- 08 CONTACT -->
-  <section class="section contact" id="contact">
-    <div class="inner">
-      <div class="head">
-        <p class="idx mono">08 — Contact</p>
-        <div>
-          <h2>Got a brief? Send it over.</h2>
-          <p>Full-time roles, freelance projects or a quick question. I reply within a day.</p>
-        </div>
-      </div>
-      <div class="contact-wrap">
-        <div class="direct">
-          <a class="big-mail" href="mailto:sanjayjaks71@gmail.com">sanjayjaks71@gmail.com</a>
-          <button class="chip" id="copy" type="button">Copy email</button>
-          <ul class="links">
-            <li><span class="mono">Phone / WhatsApp</span><a href="tel:+919398945545">+91 93989 45545</a></li>
-            <li><span class="mono">LinkedIn</span><a href="https://www.linkedin.com/in/sanjay-jakkani-0360203a9/" target="_blank" rel="noopener">sanjay-jakkani ↗</a></li>
+  <!-- ============ STILLS ============ -->
+  <section class="stills" id="design" data-bg="light">
+    <div class="sec-head">
+      <p class="eyebrow mono"><span>(06)</span><span>Stills &amp; design</span></p>
+      <h2 class="h2" data-split>Frames that <em>stop thumbs.</em></h2>
+    </div>
+    <div class="stills-grid" id="stills"></div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="xp" id="experience" data-bg="light">
+    <div class="sec-head">
+      <p class="eyebrow mono"><span>(07)</span><span>Experience</span></p>
+      <h2 class="h2" data-split>Where I've <em>worked.</em></h2>
+    </div>
+    <ol class="xp-list" id="xp"></ol>
+    <div class="edu">
+      <p class="mono">Education</p>
+      <p><b>B.Tech, Computer Science &amp; Engineering</b> — MLR Institute of Technology, 2022 – 2026</p>
+      <p>Adobe Premiere Pro Certification (Udemy)</p>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact" data-bg="accent">
+    <p class="eyebrow mono"><span>(08)</span><span>Contact</span></p>
+    <h2 class="contact-title" data-split>Let's make something <em>unreal.</em></h2>
+    <div class="contact-grid">
+      <div class="contact-direct">
+        <a class="big-mail" href="mailto:sanjayjaks71@gmail.com" data-cursor="Write">sanjayjaks71@gmail.com</a>
+        <div class="contact-actions">
+          <button class="circle-btn" id="copy" type="button" data-magnetic><span>Copy<br>email</span></button>
+          <ul class="contact-links mono">
+            <li><span>Phone / WhatsApp</span><a href="tel:+919398945545">+91 93989 45545</a></li>
+            <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/sanjay-jakkani-0360203a9/" target="_blank" rel="noopener">sanjay-jakkani ↗</a></li>
+            <li><span>Status</span><b>Open to freelance projects</b></li>
           </ul>
         </div>
-        <form id="form" novalidate>
-          <label>Name<input name="name" type="text" autocomplete="name" required></label>
-          <label>Email<input name="email" type="email" autocomplete="email" required></label>
-          <label>What do you need?
-            <select name="type">
-              <option>AI video</option>
-              <option>Video editing</option>
-              <option>AI dubbing / voiceover</option>
-              <option>Graphic design / carousels</option>
-              <option>Full-time role</option>
-              <option>Something else</option>
-            </select>
-          </label>
-          <label>Project details<textarea name="msg" rows="5" required></textarea></label>
-          <button class="btn" type="submit">Send message</button>
-          <p class="note" id="note" role="status"></p>
-        </form>
       </div>
+      <form class="form" id="form" novalidate>
+        <label><span class="mono">01 — Your name</span><input name="name" type="text" autocomplete="name" required></label>
+        <label><span class="mono">02 — Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <fieldset>
+          <legend class="mono">03 — What do you need?</legend>
+          <div class="pills" id="pills">
+            <label><input type="radio" name="type" value="AI video" checked><span>AI video</span></label>
+            <label><input type="radio" name="type" value="Blender × AI"><span>Blender × AI</span></label>
+            <label><input type="radio" name="type" value="Video editing"><span>Editing</span></label>
+            <label><input type="radio" name="type" value="AI dubbing"><span>Dubbing</span></label>
+            <label><input type="radio" name="type" value="Slack workflows"><span>Slack workflows</span></label>
+            <label><input type="radio" name="type" value="Design / UI"><span>Design / UI</span></label>
+          </div>
+        </fieldset>
+        <label><span class="mono">04 — The brief</span><textarea name="msg" rows="4" required></textarea></label>
+        <button class="send" type="submit" data-magnetic><span>Send it</span><i>→</i></button>
+        <p class="note mono" id="note" role="status"></p>
+      </form>
     </div>
   </section>
 </main>
 
-<footer>
-  <span>© <span id="yr"></span> Sanjay Jakkani. Designed and built by me.</span>
-  <a href="#top">Back to top ↑</a>
+<footer class="foot" data-bg="dark">
+  <div class="foot-row mono">
+    <span>© <span id="yr"></span> Sanjay Jakkani</span>
+    <span>Hand-coded in HTML, CSS &amp; JavaScript. No templates.</span>
+    <a href="#top" data-scramble>Back to top ↑</a>
+  </div>
+  <p class="foot-word" aria-hidden="true" id="foot-word">SANJAY JAKKANI</p>
 </footer>
 
+<!-- ============ VIEWER ============ -->
 <dialog id="modal" aria-labelledby="mtitle">
   <div class="modal-box">
     <div id="modal-body"></div>
-    <div class="modal-foot">
+    <div class="modal-foot mono">
       <b id="mtitle"></b>
       <span>
         <a id="mopen" target="_blank" rel="noopener">Open in Drive ↗</a>
-        <button class="chip dark-chip" id="close" type="button">Close</button>
+        <button class="m-close" id="close" type="button">Close ✕</button>
       </span>
     </div>
   </div>
